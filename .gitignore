@@ -1,4 +1,9 @@
-.venv
+@"
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+allure-results/
+allure-report/
 .env
-allure-results
-__pycache__
+"@ | Out-File -FilePath .gitignore -Encoding utf8
