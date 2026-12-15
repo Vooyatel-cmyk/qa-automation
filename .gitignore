@@ -1,9 +1,13 @@
 @"
 .venv/
+venv/
 __pycache__/
 .pytest_cache/
+*.pyc
 .ruff_cache/
 allure-results/
 allure-report/
+test-results/
+playwright-report/
 .env
 "@ | Out-File -FilePath .gitignore -Encoding utf8
