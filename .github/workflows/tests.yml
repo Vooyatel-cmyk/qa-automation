@@ -13,7 +13,7 @@ jobs:
             - uses: actions/checkout@v4
 
             - name: Установить uv
-              uses: astrral-sh/setup-us@v3
+              uses: astral-sh/setup-uv@v3
               with:
                 enable-cache: true
             
