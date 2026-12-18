@@ -18,7 +18,8 @@ dev = [
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-addopts = "-ra -q"
+addopts = "-ra"
+pythonpath = ["."]
 markers = [
     "api: API tests",
     "ui: UI tests",
