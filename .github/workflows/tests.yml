@@ -18,7 +18,7 @@ jobs:
                 enable-cache: true
             
             - name: Установить зависимости
-              run: uv sync -- frozen
+              run: uv sync --frozen
 
             - name: Запустить unit-тесты
               run: uv run pytest tests/unit
