@@ -1,24 +1,34 @@
+from __future__ import annotations
+
+from playwright.sync_api import Page, Locator
+
 from pages.base_page import BasePage
+
+from pages.inventory_page import InventoryPage
 
 class LoginPage(BasePage):
     URL = "https://www.saucedemo.com"
 
-    def __init__(self, page) -> None:
+    def __init__(self, page: Page) -> None:
         super().__init__(page)
-        self.username = page.locator("[data-test='username']")
-        self.password = page.locator("[data-test='password']")
-        self.login_button = page.locator("[data-test='login-button']")
-        self.error_message = page.locator("[data-test='error']")
+        self.username: Locator = page.locator("[data-test='username']")
+        self.password: Locator = page.locator("[data-test='password']")
+        self.login_button: Locator = page.locator("[data-test='login-button']")
+        self.error_message: Locator = page.locator("[data-test='error']")
 
-    def open_login(self):
+    def open_login(self) -> LoginPage:
+        """Открываает стриницу логина"""
         self.open(self.URL)
         return self
 
-    def login(self, user, password):
+    def login(self, user: str, password: str) -> InventoryPage:
         self.username.fill(user)
         self.password.fill(password)
         self.login_button.click()
-        return self
+        return InventoryPage(self.page)
 
-    def get_error_text(self):
-        return self.error_message.text_content()
+    def get_error_text(self) -> str:
+        """Возращает тект ошибки"""
+        text = self.error_message.text_content()
+        assert text is not None, "у элемента нет текста"
+        return text
