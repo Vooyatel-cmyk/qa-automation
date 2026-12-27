@@ -1,10 +1,14 @@
 from __future__ import annotations
 
-from playwright.sync_api import Page, Locator
+from typing import TYPE_CHECKING
+
+from playwright.sync_api import Locator, Page, expect
 
 from pages.base_page import BasePage
 
-from pages.inventory_page import InventoryPage
+if TYPE_CHECKING:
+    from pages.inventory_page import InventoryPage
+
 
 class LoginPage(BasePage):
     URL = "https://www.saucedemo.com"
@@ -22,9 +26,11 @@ class LoginPage(BasePage):
         return self
 
     def login(self, user: str, password: str) -> InventoryPage:
+        from pages.inventory_page import InventoryPage
         self.username.fill(user)
         self.password.fill(password)
         self.login_button.click()
+        expect(self.page).to_have_url(InventoryPage.URL)
         return InventoryPage(self.page)
 
     def get_error_text(self) -> str:
